@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grécia Antiga | O Grande Desafio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="subtitulo">Uma jornada pela civilização</div>
+    <h1>GRÉCIA ANTIGA</h1>
+    <p>O Grande Desafio do Conhecimento</p>
+    <div class="linha-dourada"></div>
+</header>
+
+<main class="container">
+
+<section id="inicio">
+    <div class="introducao">
+        <h2>Você conhece a Grécia Antiga?</h2>
+        <p>Prepare-se para viajar no tempo e testar seus conhecimentos sobre uma das civilizações mais importantes da história.</p>
+        <p class="destaque">Escolha seu desafio e prove que você conhece a história!</p>
+    </div>
+
+    <h2>ESCOLHA SEU TEMA</h2>
+
+    <div class="grade">
+        <div class="cartao mitologia" onclick="iniciarQuiz(0)">
+            <h3>Mitologia Grega</h3>
+            <p>Deuses, heróis e criaturas mitológicas</p>
+        </div>
+
+        <div class="cartao sociedade" onclick="iniciarQuiz(1)">
+            <h3>Sociedade e Cultura</h3>
+            <p>O cotidiano e a organização dos gregos</p>
+        </div>
+
+        <div class="cartao olimpiadas" onclick="iniciarQuiz(2)">
+            <h3>Jogos Olímpicos</h3>
+            <p>Esportes e competições da Antiguidade</p>
+        </div>
+
+        <div class="cartao filosofia" onclick="iniciarQuiz(3)">
+            <h3>Filosofia Grega</h3>
+            <p>Os grandes pensadores da Grécia</p>
+        </div>
+
+        <div class="cartao arquitetura" onclick="iniciarQuiz(4)">
+            <h3>Arte e Arquitetura</h3>
+            <p>Templos, esculturas e construções</p>
+        </div>
+
+        <div class="cartao guerras" onclick="iniciarQuiz(5)">
+            <h3>Guerras e Guerreiros</h3>
+            <p>Batalhas, soldados e estratégias</p>
+        </div>
+    </div>
+</section>
+
+<section id="jogo" class="painel escondido">
+    <h2 id="nomeTema">Tema do Quiz</h2>
+
+    <div class="informacoes">
+        <span id="numeroPergunta">Pergunta 1 de 5</span>
+        <span id="pontos">Pontos: 0</span>
+        <span id="tempo">Tempo: 30 segundos</span>
+    </div>
+
+    <div class="barra">
+        <div class="progresso" id="progresso"></div>
+    </div>
+
+    <div class="imagem-pergunta">
+        <img id="imagemPergunta" src="" alt="Imagem histórica relacionada à pergunta">
+    </div>
+
+    <h3 id="pergunta"></h3>
+
+    <div class="alternativas" id="alternativas"></div>
+
+    <div id="feedback"></div>
+    <div id="explicacao"></div>
+
+    <button class="botao escondido" id="proximo" onclick="proximaPergunta()">
+        Próxima pergunta
+    </button>
+</section>
+
+<section id="fim" class="resultado escondido">
+    <h2>DESAFIO CONCLUÍDO</h2>
+    <p>Sua jornada pela Grécia Antiga chegou ao fim!</p>
+    <div id="pontuacao">0 pontos</div>
+    <p id="mensagemFinal"></p>
+    <button class="botao" onclick="voltarInicio()">Escolher outro tema</button>
+</section>
+
+</main>
+
+<footer>
+    GRÉCIA ANTIGA • HISTÓRIA • CONHECIMENTO
+</footer>
+
+<script>
+
+/* IMAGENS DAS PERGUNTAS */
+
+const imagensPerguntas = [
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Zeus_Otricoli_Pio-Clementino_Inv257.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Athena_statue_at_the_Parthenon_replica_in_Tennessee.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Hades_abducting_Persephone.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Theseus_slaying_the_Minotaur.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Poseidon_statue.jpg"
+    ],
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Agora_in_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Agora_of_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Agora_in_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Sparta.jpg"
+    ],
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Greek_vase_with_runners_at_the_panathenaic_games_530_bC.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Zeus_Otricoli_Pio-Clementino_Inv257.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Greek_Loutrophoros.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Long_Distance_Runners,_Ancient_Greece,_Amphora.png",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Panathenaic_Amphora_Sprinters.jpg"
+    ],
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Socrates.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Plato_Silanion_Musei_Capitolini_MC1377.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Socrates.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Pythagoras.jpg"
+    ],
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Discobolus.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Doryphoros.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Acropolis_of_Athens.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon.jpg"
+    ],
+    [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Sparta.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Alexander_the_Great.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Thermopylae_01.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Thermopylae_01.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Athletes_XVI-_Hoplitodromoi.jpg"
+    ]
+];
+
+/* PERGUNTAS */
+
+const temas = [
+
+{
+    nome: "Mitologia Grega",
+    perguntas: [
+        {
+            pergunta: "Quem era o principal deus da mitologia grega?",
+            opcoes: ["Poseidon","Zeus","Hades","Apolo"],
+            correta: 1,
+            explicacao: "Zeus era considerado o rei dos deuses e governava o Monte Olimpo."
+        },
+        {
+            pergunta: "Qual era a deusa da sabedoria?",
+            opcoes: ["Afrodite","Hera","Atena","Ártemis"],
+            correta: 2,
+            explicacao: "Atena era a deusa da sabedoria, da estratégia e das artes."
+        },
+        {
+            pergunta: "Quem governava o mundo dos mortos?",
+            opcoes: ["Hades","Ares","Hermes","Dionísio"],
+            correta: 0,
+            explicacao: "Hades era o deus responsável pelo mundo dos mortos."
+        },
+        {
+            pergunta: "Qual criatura possuía corpo de homem e cabeça de touro?",
+            opcoes: ["Centauro","Minotauro","Cérbero","Hidra"],
+            correta: 1,
+            explicacao: "O Minotauro era uma criatura da mitologia que vivia no labirinto de Creta."
+        },
+        {
+            pergunta: "Quem era o deus dos mares?",
+            opcoes: ["Apolo","Zeus","Poseidon","Hermes"],
+            correta: 2,
+            explicacao: "Poseidon era o deus dos mares, dos terremotos e dos cavalos."
+        }
+    ]
+},
+
+{
+    nome: "Sociedade e Cultura",
+    perguntas: [
+        {
+            pergunta: "Qual cidade grega ficou conhecida pelo desenvolvimento da democracia?",
+            opcoes: ["Esparta","Atenas","Troia","Corinto"],
+            correta: 1,
+            explicacao: "Atenas foi um dos principais centros de desenvolvimento da democracia antiga."
+        },
+        {
+            pergunta: "Como eram chamados os habitantes da Grécia Antiga?",
+            opcoes: ["Romanos","Egípcios","Gregos","Fenícios"],
+            correta: 2,
+            explicacao: "Os habitantes das cidades gregas eram conhecidos como gregos ou helenos."
+        },
+        {
+            pergunta: "Qual era uma importante atividade econômica dos gregos?",
+            opcoes: ["Comércio marítimo","Extração de petróleo","Indústria automobilística","Produção de computadores"],
+            correta: 0,
+            explicacao: "O comércio marítimo era muito importante devido à localização geográfica da Grécia."
+        },
+        {
+            pergunta: "Como eram chamadas as cidades-Estado gregas?",
+            opcoes: ["Impérios","Províncias","Polis","Feudos"],
+            correta: 2,
+            explicacao: "As polis eram cidades-Estado independentes, com suas próprias leis e governos."
+        },
+        {
+            pergunta: "Qual cidade era conhecida por sua formação militar?",
+            opcoes: ["Atenas","Esparta","Mileto","Olímpia"],
+            correta: 1,
+            explicacao: "Esparta valorizava a disciplina e a preparação militar."
+        }
+    ]
+},
+
+{
+    nome: "Jogos Olímpicos",
+    perguntas: [
+        {
+            pergunta: "Em qual cidade eram realizados os Jogos Olímpicos antigos?",
+            opcoes: ["Atenas","Esparta","Olímpia","Roma"],
+            correta: 2,
+            explicacao: "Os jogos eram realizados em Olímpia, em homenagem a Zeus."
+        },
+        {
+            pergunta: "Em homenagem a qual deus eram realizados os Jogos Olímpicos?",
+            opcoes: ["Ares","Zeus","Poseidon","Apolo"],
+            correta: 1,
+            explicacao: "Os jogos eram celebrados em homenagem ao deus Zeus."
+        },
+        {
+            pergunta: "Qual era um dos objetivos dos Jogos Olímpicos antigos?",
+            opcoes: ["Homenagear os deuses","Eleger reis","Escolher soldados","Criar leis"],
+            correta: 0,
+            explicacao: "Os jogos tinham caráter religioso e esportivo."
+        },
+        {
+            pergunta: "Qual atividade fazia parte das competições antigas?",
+            opcoes: ["Natação sincronizada","Corrida","Basquete","Vôlei"],
+            correta: 1,
+            explicacao: "As corridas estavam entre as competições mais antigas dos jogos."
+        },
+        {
+            pergunta: "Em que ano começaram os Jogos Olímpicos da Antiguidade tradicionalmente registrados?",
+            opcoes: ["776 a.C.","100 a.C.","1500 d.C.","500 d.C."],
+            correta: 0,
+            explicacao: "A primeira edição registrada tradicionalmente é datada de 776 a.C."
+        }
+    ]
+},
+
+{
+    nome: "Filosofia Grega",
+    perguntas: [
+        {
+            pergunta: "Quem é considerado um dos fundadores da filosofia ocidental?",
+            opcoes: ["Sócrates","Alexandre","Homero","Leônidas"],
+            correta: 0,
+            explicacao: "Sócrates foi um dos pensadores mais importantes da filosofia grega."
+        },
+        {
+            pergunta: "Qual filósofo foi professor de Alexandre, o Grande?",
+            opcoes: ["Platão","Aristóteles","Sócrates","Tales"],
+            correta: 1,
+            explicacao: "Aristóteles foi responsável pela educação de Alexandre, o Grande."
+        },
+        {
+            pergunta: "Quem fundou a Academia de Atenas?",
+            opcoes: ["Sócrates","Platão","Aristóteles","Pitágoras"],
+            correta: 1,
+            explicacao: "Platão fundou a Academia, uma importante escola filosófica."
+        },
+        {
+            pergunta: "Qual era uma característica do método de Sócrates?",
+            opcoes: ["Questionamento","Uso de armas","Comércio","Construção de templos"],
+            correta: 0,
+            explicacao: "Sócrates utilizava perguntas e diálogos para estimular o pensamento crítico."
+        },
+        {
+            pergunta: "Qual filósofo ficou conhecido por seus estudos sobre matemática e números?",
+            opcoes: ["Homero","Pitágoras","Péricles","Heródoto"],
+            correta: 1,
+            explicacao: "Pitágoras ficou conhecido por suas contribuições à matemática."
+        }
+    ]
+},
+
+{
+    nome: "Arte e Arquitetura",
+    perguntas: [
+        {
+            pergunta: "Qual construção é um dos maiores símbolos da arquitetura grega?",
+            opcoes: ["Coliseu","Partenon","Torre de Pisa","Pirâmide de Gizé"],
+            correta: 1,
+            explicacao: "O Partenon é um famoso templo construído na Acrópole de Atenas."
+        },
+        {
+            pergunta: "Qual material era muito utilizado nas esculturas gregas?",
+            opcoes: ["Plástico","Mármore","Concreto moderno","Borracha"],
+            correta: 1,
+            explicacao: "O mármore foi amplamente utilizado na escultura grega."
+        },
+        {
+            pergunta: "Qual era uma característica da arte grega clássica?",
+            opcoes: ["Valorização das proporções humanas","Ausência de esculturas","Uso exclusivo de formas abstratas","Proibição da arquitetura"],
+            correta: 0,
+            explicacao: "Os artistas gregos buscavam equilíbrio, proporção e representação do corpo humano."
+        },
+        {
+            pergunta: "Como era chamado o local elevado onde ficavam importantes templos em Atenas?",
+            opcoes: ["Fórum","Acrópole","Coliseu","Ágora"],
+            correta: 1,
+            explicacao: "A Acrópole de Atenas abrigava construções religiosas importantes."
+        },
+        {
+            pergunta: "Quais são as três principais ordens arquitetônicas gregas?",
+            opcoes: ["Dórica, Jônica e Coríntia","Romana, Egípcia e Persa","Gótica, Barroca e Clássica","Ática, Espartana e Cretense"],
+            correta: 0,
+            explicacao: "Dórica, Jônica e Coríntia são as três ordens clássicas da arquitetura grega."
+        }
+    ]
+},
+
+{
+    nome: "Guerras e Guerreiros",
+    perguntas: [
+        {
+            pergunta: "Qual cidade grega ficou conhecida por sua força militar?",
+            opcoes: ["Atenas","Esparta","Olímpia","Delfos"],
+            correta: 1,
+            explicacao: "Esparta ficou conhecida por sua organização militar."
+        },
+        {
+            pergunta: "Quem foi Alexandre, o Grande?",
+            opcoes: ["Um filósofo","Um rei e conquistador macedônio","Um escultor","Um atleta"],
+            correta: 1,
+            explicacao: "Alexandre foi rei da Macedônia e conquistou um vasto território."
+        },
+        {
+            pergunta: "Contra qual império os gregos lutaram nas Guerras Médicas?",
+            opcoes: ["Império Persa","Império Romano","Império Egípcio","Império Bizantino"],
+            correta: 0,
+            explicacao: "As Guerras Médicas foram conflitos entre cidades gregas e o Império Persa."
+        },
+        {
+            pergunta: "Qual batalha ficou famosa pela resistência dos espartanos?",
+            opcoes: ["Maratona","Termópilas","Waterloo","Canas"],
+            correta: 1,
+            explicacao: "A Batalha das Termópilas ficou conhecida pela resistência liderada por Leônidas."
+        },
+        {
+            pergunta: "Como eram chamados os soldados de infantaria pesada da Grécia Antiga?",
+            opcoes: ["Gladiadores","Hoplitas","Legionários","Samurais"],
+            correta: 1,
+            explicacao: "Os hoplitas eram soldados de infantaria que utilizavam escudos e lanças."
+        }
+    ]
+}
+];
+
+/* VARIÁVEIS DO JOGO */
+
+let temaAtual = 0;
+let perguntaAtual = 0;
+let pontuacao = 0;
+let tempo = 30;
+let intervalo;
+let respondeu = false;
+
+/* INICIAR QUIZ */
+
+function iniciarQuiz(indice) {
+    temaAtual = indice;
+    perguntaAtual = 0;
+    pontuacao = 0;
+
+    document.getElementById("inicio").classList.add("escondido");
+    document.getElementById("fim").classList.add("escondido");
+    document.getElementById("jogo").classList.remove("escondido");
+
+    document.getElementById("nomeTema").textContent = temas[temaAtual].nome;
+
+    carregarPergunta();
+}
+
+/* CARREGAR PERGUNTA */
+
+function carregarPergunta() {
+    respondeu = false;
+    clearInterval(intervalo);
+    tempo = 30;
+
+    let pergunta = temas[temaAtual].perguntas[perguntaAtual];
+
+    document.getElementById("numeroPergunta").textContent =
+        "Pergunta " + (perguntaAtual + 1) + " de 5";
+
+    document.getElementById("pontos").textContent =
+        "Pontos: " + pontuacao;
+
+    document.getElementById("tempo").textContent =
+        "Tempo: " + tempo + " segundos";
+
+    document.getElementById("pergunta").textContent =
+        pergunta.pergunta;
+
+    let imagem = document.getElementById("imagemPergunta");
+
+    imagem.onerror = function() {
+        this.onerror = null;
+        this.alt = "Não foi possível carregar esta imagem.";
+        this.style.display = "none";
+    };
+
+    imagem.onload = function() {
+        this.style.display = "block";
+    };
+
+    imagem.src = imagensPerguntas[temaAtual][perguntaAtual];
+
+    imagem.alt = pergunta.pergunta;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("explicacao").textContent = "";
+
+    document.getElementById("proximo").classList.add("escondido");
+
+    document.getElementById("progresso").style.width =
+        (perguntaAtual / 5 * 100) + "%";
+
+    let area = document.getElementById("alternativas");
+    area.innerHTML = "";
+
+    for (let i = 0; i < pergunta.opcoes.length; i++) {
+        let botao = document.createElement("button");
+        botao.className = "alternativa";
+
+        botao.textContent =
+            String.fromCharCode(65 + i) + ") " + pergunta.opcoes[i];
+
+        botao.onclick = function() {
+            verificarResposta(i);
+        };
+
+        area.appendChild(botao);
+    }
+
+    iniciarTempo();
+}
+
+/* CRONÔMETRO */
+
+function iniciarTempo() {
+    intervalo = setInterval(function() {
+        tempo--;
+
+        document.getElementById("tempo").textContent =
+            "Tempo: " + tempo + " segundos";
+
+        if (tempo <= 0) {
+            clearInterval(intervalo);
+
+            if (!respondeu) {
+                verificarResposta(-1);
+            }
+        }
+    }, 1000);
+}
+
+/* VERIFICAR RESPOSTA */
+
+function verificarResposta(escolha) {
+    if (respondeu) {
+        return;
+    }
+
+    respondeu = true;
+    clearInterval(intervalo);
+
+    let pergunta = temas[temaAtual].perguntas[perguntaAtual];
+    let botoes = document.querySelectorAll(".alternativa");
+
+    for (let i = 0; i < botoes.length; i++) {
+        botoes[i].disabled = true;
+
+        if (i === pergunta.correta) {
+            botoes[i].classList.add("correta");
+        }
+
+        if (i === escolha && escolha !== pergunta.correta) {
+            botoes[i].classList.add("errada");
+        }
+    }
+
+    if (escolha === pergunta.correta) {
+        pontuacao += 20;
+
+        document.getElementById("feedback").textContent =
+            "Resposta correta! +20 pontos";
+
+    } else if (escolha === -1) {
+        document.getElementById("feedback").textContent =
+            "Tempo esgotado!";
+
+    } else {
+        document.getElementById("feedback").textContent =
+            "Resposta incorreta!";
+    }
+
+    document.getElementById("explicacao").textContent =
+        pergunta.explicacao;
+
+    document.getElementById("pontos").textContent =
+        "Pontos: " + pontuacao;
+
+    document.getElementById("progresso").style.width =
+        ((perguntaAtual + 1) / 5 * 100) + "%";
+
+    document.getElementById("proximo").classList.remove("escondido");
+
+    if (perguntaAtual === 4) {
+        document.getElementById("proximo").textContent = "Ver resultado";
+    } else {
+        document.getElementById("proximo").textContent = "Próxima pergunta";
+    }
+}
+
+/* PRÓXIMA PERGUNTA */
+
+function proximaPergunta() {
+    if (!respondeu) {
+        return;
+    }
+
+    perguntaAtual++;
+
+    if (perguntaAtual < 5) {
+        carregarPergunta();
+    } else {
+        mostrarResultado();
+    }
+}
+
+/* RESULTADO FINAL */
+
+function mostrarResultado() {
+    clearInterval(intervalo);
+
+    document.getElementById("jogo").classList.add("escondido");
+    document.getElementById("fim").classList.remove("escondido");
+
+    document.getElementById("pontuacao").textContent =
+        pontuacao + " / 100 pontos";
+
+    let mensagem = "";
+
+    if (pontuacao === 100) {
+        mensagem = "Incrível! Você é um verdadeiro mestre da Grécia Antiga!";
+    } else if (pontuacao >= 60) {
+        mensagem = "Muito bem! Você conhece bastante sobre a história grega!";
+    } else if (pontuacao >= 20) {
+        mensagem = "Boa tentativa! Continue estudando e descobrindo a história!";
+    } else {
+        mensagem = "Sua jornada está apenas começando! Que tal tentar novamente?";
+    }
+
+    document.getElementById("mensagemFinal").textContent = mensagem;
+}
+
+/* VOLTAR AO INÍCIO */
+
+function voltarInicio() {
+    clearInterval(intervalo);
+
+    document.getElementById("fim").classList.add("escondido");
+    document.getElementById("jogo").classList.add("escondido");
+    document.getElementById("inicio").classList.remove("escondido");
+}
+
+</script>
+
+</body>
+</html>

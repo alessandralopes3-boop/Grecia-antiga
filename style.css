@@ -1,0 +1,569 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Lora', serif;
+    color: #f5ead5;
+    background:
+        linear-gradient(rgba(8, 17, 30, 0.88), rgba(8, 17, 30, 0.94)),
+        url("https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* CABEÇALHO */
+
+header {
+    text-align: center;
+    padding: 55px 20px 35px;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 12, 23, 0.95),
+        rgba(5, 12, 23, 0.55)
+    );
+}
+
+.subtitulo {
+    color: #c5a46b;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: #e8c77e;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #eee0c5;
+}
+
+.linha-dourada {
+    width: 180px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c9a45c,
+        transparent
+    );
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto 70px;
+}
+
+#inicio > h2 {
+    font-family: 'Cinzel', serif;
+    color: #e6c47c;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 3px;
+    margin: 45px 0 25px;
+}
+
+/* INTRODUÇÃO */
+
+.introducao {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    text-align: center;
+    background: rgba(15, 29, 46, 0.88);
+    border: 1px solid rgba(201, 164, 92, 0.55);
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.introducao h2 {
+    font-family: 'Cinzel', serif;
+    color: #e6c47c;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.introducao p {
+    color: #e7dfd0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.introducao .destaque {
+    color: #d9b76e;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+/* CARTÕES DOS TEMAS */
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.cartao {
+    height: 245px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding: 25px 18px;
+    overflow: hidden;
+    border: 2px solid #b99554;
+    border-radius: 5px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.cartao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(5, 12, 23, 0.98),
+        rgba(5, 12, 23, 0.65),
+        rgba(5, 12, 23, 0.12)
+    );
+    transition: background 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-7px);
+    border-color: #f0d18c;
+}
+
+.cartao:hover::before {
+    background: linear-gradient(
+        to top,
+        rgba(5, 12, 23, 0.98),
+        rgba(5, 12, 23, 0.45),
+        rgba(5, 12, 23, 0.08)
+    );
+}
+
+.cartao h3,
+.cartao p {
+    position: relative;
+    z-index: 1;
+}
+
+.cartao h3 {
+    font-family: 'Cinzel', serif;
+    color: #f0d18c;
+    font-size: 19px;
+    margin-bottom: 9px;
+    text-shadow: 0 2px 5px #000;
+}
+
+.cartao p {
+    color: #f2e8d6;
+    font-size: 13px;
+    line-height: 1.5;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* IMAGENS DOS CARTÕES */
+
+.mitologia {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Zeus_Otricoli_Pio-Clementino_Inv257.jpg");
+}
+
+.sociedade {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Ancient_Agora_in_Athens.jpg");
+}
+
+.olimpiadas {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Greek_vase_with_runners_at_the_panathenaic_games_530_bC.jpg");
+}
+
+.filosofia {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/The_School_of_Athens.jpg");
+}
+
+.arquitetura {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_Athens.jpg");
+}
+
+.guerras {
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Thermopylae_01.jpg");
+}
+
+/* PAINEL DO QUIZ */
+
+.painel {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 35px;
+    color: #292216;
+    background: #eee2c9;
+    border: 5px double #b18a49;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.painel h2 {
+    font-family: 'Cinzel', serif;
+    color: #71501e;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* INFORMAÇÕES DO QUIZ */
+
+.informacoes {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: #554323;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* BARRA DE PROGRESSO */
+
+.barra {
+    width: 100%;
+    height: 9px;
+    background: #d2c3a6;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progresso {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(to right, #94702f, #e0bd70);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+/* IMAGEM DA PERGUNTA */
+
+.imagem-pergunta {
+    width: 100%;
+    margin: 0 auto 25px;
+    overflow: hidden;
+    border: 4px double #b18a49;
+    border-radius: 4px;
+    background: #d9c9a9;
+    line-height: 0;
+}
+
+.imagem-pergunta img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: initial;
+    object-position: center;
+}
+
+/* PERGUNTA */
+
+#pergunta {
+    color: #302719;
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 20px 0 25px;
+}
+
+/* ALTERNATIVAS */
+
+.alternativas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.alternativa {
+    min-height: 58px;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    color: #382d1d;
+    background: #f8f0df;
+    border: 1px solid #b99b68;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.alternativa:hover:not(:disabled) {
+    background: #e8d5ad;
+    transform: translateY(-2px);
+}
+
+.alternativa:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.alternativa.correta {
+    background: #c8dfbd;
+    border: 2px solid #548044;
+    color: #23451d;
+    font-weight: 600;
+}
+
+.alternativa.errada {
+    background: #edc5bd;
+    border: 2px solid #a74d3e;
+    color: #70291f;
+}
+
+/* FEEDBACK E EXPLICAÇÃO */
+
+#feedback {
+    margin-top: 25px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #75521d;
+}
+
+#explicacao {
+    margin-top: 10px;
+    padding: 15px;
+    color: #493a25;
+    background: #e3d3b5;
+    border-left: 4px solid #a77d36;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* BOTÕES */
+
+.botao {
+    display: block;
+    margin: 25px auto 0;
+    padding: 14px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #f7e9c9;
+    background: linear-gradient(135deg, #80602d, #a98748);
+    border: 1px solid #d5b66f;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #a17a3a, #c09b56);
+}
+
+/* RESULTADO FINAL */
+
+.resultado {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 45px 30px;
+    text-align: center;
+    color: #302719;
+    background: #eee2c9;
+    border: 5px double #b18a49;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.resultado h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
+    color: #76551f;
+    margin-bottom: 20px;
+}
+
+.resultado p {
+    line-height: 1.7;
+}
+
+#pontuacao {
+    margin: 25px 0;
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #a17a35;
+}
+
+#mensagemFinal {
+    color: #554323;
+    font-size: 16px;
+}
+
+/* ESCONDER ELEMENTOS */
+
+.escondido {
+    display: none !important;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 25px 15px;
+    text-align: center;
+    color: #c9aa6d;
+    background: rgba(5, 12, 23, 0.9);
+    border-top: 1px solid rgba(201, 164, 92, 0.4);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVIDADE PARA TABLETS */
+
+@media (max-width: 900px) {
+    .grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .painel {
+        padding: 25px;
+    }
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+
+@media (max-width: 600px) {
+    header {
+        padding: 40px 15px 30px;
+    }
+
+    header h1 {
+        font-size: 38px;
+        letter-spacing: 3px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .subtitulo {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .introducao {
+        padding: 22px 17px;
+    }
+
+    .introducao h2 {
+        font-size: 21px;
+    }
+
+    .introducao p {
+        font-size: 14px;
+    }
+
+    #inicio > h2 {
+        font-size: 21px;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cartao {
+        height: 220px;
+    }
+
+    .painel {
+        padding: 20px 15px;
+    }
+
+    .painel h2 {
+        font-size: 22px;
+    }
+
+    .informacoes {
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    /* A imagem mantém a proporção original no celular também. */
+    .imagem-pergunta {
+        width: 100%;
+        height: auto;
+    }
+
+    .imagem-pergunta img {
+        width: 100%;
+        height: auto;
+    }
+
+    #pergunta {
+        font-size: 18px;
+    }
+
+    .alternativas {
+        grid-template-columns: 1fr;
+    }
+
+    .alternativa {
+        font-size: 14px;
+    }
+
+    .resultado {
+        padding: 30px 18px;
+    }
+
+    .resultado h2 {
+        font-size: 23px;
+    }
+
+    #pontuacao {
+        font-size: 32px;
+    }
+
+    footer {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
